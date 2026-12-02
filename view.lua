@@ -158,7 +158,7 @@ print('self.sdlGyro', self.sdlGyro)
 
 print('#unique vertexes', #mesh.vtxs)
 print('#unique triangles', #mesh.triIndexes/3)
---[[
+-- [[
 for i,t in ipairs(mesh.tris) do
 	print('tri', i, 'normal', t.normal, 'com', t.com, 'plane', require 'vec-ffi.plane3f'():fromDirPt(t.normal, t.com))
 end
