@@ -36,10 +36,7 @@ if not fn then error("can't figure out what your file is from the cmdline") end
 local App = require 'imgui.appwithorbit'()
 
 App.title = 'WavefrontOBJ preview'
-App.sdlInitFlags = bit.bor(
-	App.sdlInitFlags,
-	sdl.SDL_INIT_SENSOR
-)
+App.sdlInitFlags = App.sdlInitFlags | sdl.SDL_INIT_SENSOR
 
 local editModeNames = table{
 	'rotate',
@@ -330,7 +327,7 @@ function App:update()
 	local mesh = self.mesh
 
 	gl.glClearColor(self.bgcolor:unpack())
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 
 	gl.glDepthFunc(gl.GL_LEQUAL)
 	gl.glBlendFunc(gl.GL_SRC_ALPHA, gl.GL_ONE_MINUS_SRC_ALPHA)
@@ -360,7 +357,7 @@ function App:update()
 	end
 	if self.useAlphaTest then
 		if op.safeindex(gl, 'GL_ALPHA_TEST') then
-			gl.glEnable(gl.GL_ALPHA_TEST) 
+			gl.glEnable(gl.GL_ALPHA_TEST)
 			gl.glAlphaFunc(gl.GL_GEQUAL, 0.5)
 		end
 	end
@@ -372,7 +369,7 @@ function App:update()
 		--gl.glCullFace(gl.GL_BACK)
 		gl.glEnable(gl.GL_CULL_FACE)
 	end
-	if self.useWireframe 
+	if self.useWireframe
 	and op.safeindex(gl, 'glPolygonMode')
 	then
 		gl.glPolygonMode(gl.GL_FRONT_AND_BACK, gl.GL_LINE)
@@ -487,7 +484,7 @@ function App:update()
 		gl.glBegin(gl.GL_LINES)
 		for i=0,7 do
 			for j=0,2 do
-				local k = bit.bxor(i, bit.lshift(1, j))
+				local k = i ~ (1 << j)
 				if k > i then
 					gl.glVertex3fv(mesh.bbox:corner(i).s)
 					gl.glVertex3fv(mesh.bbox:corner(k).s)

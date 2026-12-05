@@ -17,7 +17,7 @@ if cmdline.mergevtxs then
 	mesh:splitVtxsTouchingEdges()
 	mesh:mergeMatchingVertexes(true, true)
 	mesh:removeEmptyTris()
-end	
+end
 mesh:findEdges()
 
 -- ok here ... I need to remove tris to edges with 3 tris touching them

@@ -44,7 +44,7 @@ for _,g in ipairs(mesh.groups) do
 			--	..', '..normal
 			--	..'},')
 			-- [[
-			local function toshort(x) return bit.band(0xffff, math.floor(x)) end
+			local function toshort(x) return 0xffff & math.floor(x) end
 			local pos = (v.pos / posExtent * 32767):map(toshort)
 			--local texcoord = v.texcoord / texcoordExtent
 			local normal = (v.normal * 32767):map(toshort)
@@ -54,7 +54,7 @@ for _,g in ipairs(mesh.groups) do
 			)
 			--]]
 			--[[
-			local function tobyte(x) return bit.band(0xff, math.floor(x)) end
+			local function tobyte(x) return 0xff & math.floor(x) end
 			local pos = (v.pos / posExtent * 127):map(tobyte)
 			--local texcoord = v.texcoord / texcoordExtent
 			local normal = (v.normal * 127):map(tobyte)

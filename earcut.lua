@@ -96,7 +96,7 @@ end
 -- check if a polygon diagonal is locally inside the polygon
 local function locallyInside(a, b)
 	if area(a.prev, a, a.next) < 0 then
-		return area(a, b, a.next) >= 0 
+		return area(a, b, a.next) >= 0
 		and area(a, a.prev, b) >= 0
 	else
 		return area(a, b, a.prev) < 0
@@ -139,7 +139,7 @@ local function cureLocalIntersections(start, triangles, dim)
 		local b = p.next.next
 		if not equals(a, b)
 		and intersects(a, p, p.next, b)
-		and locallyInside(a, b) 
+		and locallyInside(a, b)
 		and locallyInside(b, a)
 		then
 			triangles:insert(1 + math.floor((a.i-1) / dim))
@@ -200,7 +200,7 @@ local function isEar(ear)
 	local p = c.next
 	while p ~= a do
 		if p.x >= x0 and p.x <= x1 and p.y >= y0 and p.y <= y1
-		and pointInTriangle(a.x, a.y, b.x, b.y, c.x, c.y, p.x, p.y) 
+		and pointInTriangle(a.x, a.y, b.x, b.y, c.x, c.y, p.x, p.y)
 		and area(p.prev, p, p.next) >= 0
 		then
 			return false
@@ -217,17 +217,17 @@ local function zOrder(x, y, minX, minY, invSize)
 	x = math.floor((x - minX) * invSize)
 	y = math.floor((y - minY) * invSize)
 
-	x = bit.band(bit.bor(x, bit.lshift(x, 8)), 0x00FF00FF)
-	x = bit.band(bit.bor(x, bit.lshift(x, 4)), 0x0F0F0F0F)
-	x = bit.band(bit.bor(x, bit.lshift(x, 2)), 0x33333333)
-	x = bit.band(bit.bor(x, bit.lshift(x, 1)), 0x55555555)
+	x = (x | (x << 8)) & 0x00FF00FF
+	x = (x | (x << 4)) & 0x0F0F0F0F
+	x = (x | (x << 2)) & 0x33333333
+	x = (x | (x << 1)) & 0x55555555
 
-	y = bit.band(bit.bor(y, bit.lshift(y, 8)), 0x00FF00FF)
-	y = bit.band(bit.bor(y, bit.lshift(y, 4)), 0x0F0F0F0F)
-	y = bit.band(bit.bor(y, bit.lshift(y, 2)), 0x33333333)
-	y = bit.band(bit.bor(y, bit.lshift(y, 1)), 0x55555555)
+	y = (y | (y << 8)) & 0x00FF00FF
+	y = (y | (y << 4)) & 0x0F0F0F0F
+	y = (y | (y << 2)) & 0x33333333
+	y = (y | (y << 1)) & 0x55555555
 
-	return bit.bor(x, bit.lshift(y, 1))
+	return x ~ (y << 1)
 end
 
 local function isEarHashed(ear, minX, minY, invSize)
@@ -289,7 +289,7 @@ local function splitEarcut(start, triangles, dim, minX, minY, invSize)
 	repeat
 		local b = a.next.next
 		while b ~= a.prev do
-			if a.i ~= b.i 
+			if a.i ~= b.i
 			and isValidDiagonal(a, b)
 			then
 				-- split the polygon in two by the diagonal
@@ -437,7 +437,7 @@ local function findHoleBridge(hole, outerNode)
 	local hx = hole.x
 	local hy = hole.y
 	local qx = -math.huge
-	
+
 	local m
 	-- find a segment intersected by a ray from the hole's leftmost point to the left;
 	-- segment's endpoint with lesser x will be potential connection point
@@ -470,7 +470,7 @@ local function findHoleBridge(hole, outerNode)
 	repeat
 		if hx >= p.x
 		and p.x >= mx
-		and hx ~= p.x 
+		and hx ~= p.x
 		and pointInTriangle(hy < my and hx or qx, hy, mx, my, hy < my and qx or hx, hy, p.x, p.y)
 		then
 			tan = math.abs(hy - p.y) / (hx - p.x) -- tangential
@@ -531,19 +531,19 @@ end
 
 -- check if a diagonal between two polygon nodes is valid (lies in polygon interior)
 local function isValidDiagonal(a, b)
-	return a.next.i ~= b.i 
-	and a.prev.i ~= b.i 
+	return a.next.i ~= b.i
+	and a.prev.i ~= b.i
 	and not intersectsPolygon(a, b)  -- dones't intersect other edges
 	and (
-		locallyInside(a, b) 
-		and locallyInside(b, a) 
+		locallyInside(a, b)
+		and locallyInside(b, a)
 		and middleInside(a, b)-- locally visible
 		and (
 			area(a.prev, a, b.prev)
 			or area(a, b.prev, b)
-		) 
+		)
 		or equals(a, b)-- does not create opposite-facing sectors
-		and area(a.prev, a, a.next) > 0 
+		and area(a.prev, a, a.next) > 0
 		and area(b.prev, b, b.next) > 0
 	) -- special zero-length case
 end

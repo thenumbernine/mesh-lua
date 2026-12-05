@@ -65,7 +65,7 @@ function App:initGL(...)
 	for _,mesh in pairs(meshesForFns) do
 		mesh:loadGL(self.shader)
 	end
-	
+
 	gl.glEnable(gl.GL_DEPTH_TEST)
 	gl.glEnable(gl.GL_CULL_FACE)
 end
@@ -80,8 +80,8 @@ App.showMeshes = true
 
 function App:update()
 	gl.glClearColor(0,0,0,0)
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
-	
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
+
 
 	gl.glGetFloatv(gl.GL_MODELVIEW_MATRIX, self.mvMat.ptr)
 	gl.glGetFloatv(gl.GL_PROJECTION_MATRIX, self.projMat.ptr)
@@ -111,12 +111,12 @@ function App:update()
 							-- here I'm deviating from view.lua...
 							instMVMat = self.instMVMat.ptr,
 						}
-					end,	
+					end,
 				}
 			end
 
 		end)
-		
+
 		self.shader:useNone()
 	end
 	if self.showPoints then

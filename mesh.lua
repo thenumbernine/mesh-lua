@@ -2862,7 +2862,7 @@ print'adding indices'
 		--]=]
 		-- [=[ earcut
 		local indata = range(#loop*2):mapi(function(l,i)
-			return loop[bit.rshift(i-1,1)+1].uv.s[bit.band(i-1,1)]
+			return loop[((i - 1) >> 1) + 1].uv.s[(i - 1) & 1]
 		end)
 print('indata', require 'ext.tolua'(indata))
 		local outdata = require 'mesh.earcut'(indata, {})
@@ -3034,7 +3034,7 @@ Mesh.__gc = Mesh.unloadGL
 function Mesh:draw(args)
 	local gl = require 'gl'
 	self:loadGL(args.shader)	-- load if not loaded
-	
+
 	local method = args.method
 	if not method then method = 'vao' end
 	if method == 'vao' and not self.vao then method = nil end
@@ -3077,7 +3077,7 @@ function Mesh:draw(args)
 				gl.glDrawElements(gl.GL_TRIANGLES, g.triCount * 3, gl.GL_UNSIGNED_INT, self.triIndexes.v + g.triFirstIndex * 3)
 			end
 			if args.endGroup then args.endGroup(g) end
-		end	
+		end
 		gl.glDisableVertexAttribArray(args.shader.attrs.pos.loc)
 		gl.glDisableVertexAttribArray(args.shader.attrs.texcoord.loc)
 		gl.glDisableVertexAttribArray(args.shader.attrs.normal.loc)
